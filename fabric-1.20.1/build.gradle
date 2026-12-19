@@ -50,7 +50,7 @@ dependencies {
     modImplementation "net.fabricmc:fabric-loader:${loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
     modImplementation "com.itmecasey:barelycore:${minecraft_version}-fabric-${barelycore_version}"
-    modcompileOnly "com.itmecasey:kitted-api:${minecraft_version}-fabric-${kitted_api_version}"
+    modCompileOnly "com.itmecasey:kitted-api:${minecraft_version}-fabric-${kitted_api_version}"
     modRuntimeOnly "com.itmecasey:kitted:${minecraft_version}-fabric-${kitted_version}"
     modLocalRuntime "teamreborn:energy:3.0.0"
     testImplementation platform('org.junit:junit-bom:5.11.4')
