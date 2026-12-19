@@ -28,6 +28,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -75,7 +76,19 @@ public class RelicItem extends Item implements IAccessoryItem {
     }
 
     public static void syncVisualModel(ItemStack stack, RelicKind kind, boolean enabled) {
-        stack.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath(ModInfo.ID, enabled ? kind.id() + "_active" : kind.id()));
+        Identifier expected = Identifier.fromNamespaceAndPath(ModInfo.ID, enabled ? kind.id() + "_active" : kind.id());
+        if (!expected.equals(stack.get(DataComponents.ITEM_MODEL))) {
+            stack.set(DataComponents.ITEM_MODEL, expected);
+        }
+    }
+
+    private void ensureVisualModelSynced(ItemStack stack) {
+        syncVisualModel(stack, kind, isEnabled(stack));
+    }
+
+    @Override
+    public void inventoryTick(ItemStack stack, ServerLevel level, Entity entity, EquipmentSlot slot) {
+        ensureVisualModelSynced(stack);
     }
 
     @Override
@@ -199,6 +212,7 @@ public class RelicItem extends Item implements IAccessoryItem {
         if (!(context.wearer() instanceof ServerPlayer player)) {
             return;
         }
+        ensureVisualModelSynced(stack);
         if (!isEnabled(stack)) {
             if (kind == RelicKind.SKYBOUND_RING) {
                 revokeFlight(player);
