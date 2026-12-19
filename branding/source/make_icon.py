@@ -122,14 +122,37 @@ def draw_icon() -> Image.Image:
     return img
 
 
+def write_svg(img: Image.Image, out_path: Path) -> None:
+    lines = [
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="1024" height="1024" shape-rendering="crispEdges">'
+    ]
+    px = img.load()
+    for y in range(32):
+        x = 0
+        while x < 32:
+            r, g, b, a = px[x, y]
+            if a == 0:
+                x += 1
+                continue
+            run = 1
+            while x + run < 32 and px[x + run, y] == (r, g, b, a):
+                run += 1
+            fill = f"#{r:02x}{g:02x}{b:02x}"
+            lines.append(f'<rect x="{x}" y="{y}" width="{run}" height="1" fill="{fill}"/>')
+            x += run
+    lines.append("</svg>\n")
+    out_path.write_text("\n".join(lines), encoding="utf-8")
+
+
 def main():
     ICON_DIR.mkdir(parents=True, exist_ok=True)
     MOD_ICON_OUT.parent.mkdir(parents=True, exist_ok=True)
     base = draw_icon()
     for sz in (32, 128, 256, 512, 1024):
         base.resize((sz, sz), Image.Resampling.NEAREST).save(ICON_DIR / f"icon_{sz}.png")
+    write_svg(base, ICON_DIR / "icon.svg")
     base.resize((128, 128), Image.Resampling.NEAREST).save(MOD_ICON_OUT)
-    print(f"Generated icon_32..1024.png in {ICON_DIR}")
+    print(f"Generated icon_32..1024.png and icon.svg in {ICON_DIR}")
     print(f"Generated mod iconFile -> {MOD_ICON_OUT}")
 
 

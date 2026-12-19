@@ -1,0 +1,18 @@
+{
+  "curseforgeProject": null,
+  "mediaPage": null,
+  "images": [
+    {
+      "file": "relic_bench.png",
+      "title": "Relic Bench",
+      "description": "Upgrades relics across three tiers, recharges Boost Pack energy, and restores charm charges using reagents or fuels.",
+      "uploaded": null
+    },
+    {
+      "file": "items.png",
+      "title": "kittedout items",
+      "description": "",
+      "uploaded": null
+    }
+  ]
+}
