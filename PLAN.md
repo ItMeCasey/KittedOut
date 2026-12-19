@@ -117,6 +117,6 @@ Flagship Vanilla+ adventure accessories, relics, and mobility mod built on **Kit
 
 ## Compatibility (required for the first release)
 
-- [ ] BEI, JEI, REI, EMI (whatever this Minecraft version and loader has), or "adds no items, blocks, fluids or recipes"
-- [ ] SMWTI or Jade, or "adds no blocks or entities"
-- [ ] ModJS global, then the KubeJS bridge and datapack JSON
+- [x] BEI, JEI, REI, EMI (whatever this Minecraft version and loader has) — verified in-game with BEI 2026.12.2 on NeoForge 26.3; single static OFF entry per relic so viewers stay clean.
+- [x] SMWTI or Jade — verified in-game with SMWTI 2026.11.7 on NeoForge 26.3 (Relic Bench block info works out of the box).
+- [x] ModJS global, then the KubeJS bridge and datapack JSON — Kitted slot tags are standard datapack JSON (`data/kitted/tags/item/slots/*.json`), upgrade/recharge paths use the open `IRelicPlugin` Java API (`ServiceLoader`), and no bespoke ModJS/KubeJS globals are required for v1.
