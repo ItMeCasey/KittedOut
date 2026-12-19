@@ -93,7 +93,6 @@ public final class KittedOutPayloads {
             return;
         }
         RelicItem.setEnabled(stack, !RelicItem.isEnabled(stack));
-        player.level().playSound(null, player.blockPosition(), SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.PLAYERS, 0.4F, 1.0F);
         player.inventoryMenu.broadcastChanges();
     }
 
