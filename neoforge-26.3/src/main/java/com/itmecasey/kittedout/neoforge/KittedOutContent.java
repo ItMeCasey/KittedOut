@@ -8,10 +8,8 @@ import java.util.EnumMap;
 import java.util.Map;
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
@@ -80,7 +78,6 @@ public final class KittedOutContent {
                     kind.id(),
                     id -> new RelicItem(kind, new Item.Properties()
                             .setId(ResourceKey.create(Registries.ITEM, id))
-                            .component(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath(ModInfo.ID, kind.id() + "_active"))
                             .stacksTo(1))
             ));
         }

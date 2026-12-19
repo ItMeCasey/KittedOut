@@ -65,7 +65,7 @@ public class RelicItem extends Item implements IAccessoryItem {
     }
 
     public static boolean isEnabled(ItemStack stack) {
-        return Boolean.TRUE.equals(stack.getOrDefault(KittedOutComponents.ENABLED.get(), Boolean.TRUE));
+        return Boolean.TRUE.equals(stack.getOrDefault(KittedOutComponents.ENABLED.get(), Boolean.FALSE));
     }
 
     public static void setEnabled(ItemStack stack, boolean enabled) {
@@ -89,13 +89,6 @@ public class RelicItem extends Item implements IAccessoryItem {
     @Override
     public void inventoryTick(ItemStack stack, ServerLevel level, Entity entity, EquipmentSlot slot) {
         ensureVisualModelSynced(stack);
-    }
-
-    @Override
-    public ItemStack getDefaultInstance() {
-        ItemStack stack = super.getDefaultInstance();
-        setEnabled(stack, true);
-        return stack;
     }
 
     public static int getTier(ItemStack stack) {
