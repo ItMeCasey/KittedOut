@@ -61,7 +61,7 @@ dependencies {
     implementation "net.fabricmc:fabric-loader:${loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
     implementation "com.itmecasey:barelycore:${minecraft_version}-fabric-${barelycore_version}"
-    implementation "com.itmecasey:kitted-api:${minecraft_version}-fabric-${kitted_api_version}"
+    compileOnly "com.itmecasey:kitted-api:${minecraft_version}-fabric-${kitted_api_version}"
     runtimeOnly "com.itmecasey:kitted:${minecraft_version}-fabric-${kitted_version}"
 
     testImplementation platform('org.junit:junit-bom:5.11.4')

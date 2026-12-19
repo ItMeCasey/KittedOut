@@ -12,6 +12,7 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 sourceSets {
     main {
         java.srcDirs '../common/src/main/java', '../version-1.20.1/src/main/java'
+        if (project.hasProperty('devTools')) { java.srcDir '../version-1.20.1/src/dev/java' }
         resources {
             srcDirs '../common/src/main/resources', '../version-1.20.1/src/main/resources'
             exclude 'data/kitted/tags/item/**'
@@ -51,7 +52,7 @@ repositories {
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
     implementation fg.deobf("com.itmecasey:barelycore:${minecraft_version}-forge-${barelycore_version}")
-    implementation fg.deobf("com.itmecasey:kitted-api:${minecraft_version}-forge-${kitted_api_version}")
+    compileOnly fg.deobf("com.itmecasey:kitted-api:${minecraft_version}-forge-${kitted_api_version}")
     runtimeOnly fg.deobf("com.itmecasey:kitted:${minecraft_version}-forge-${kitted_version}")
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'

@@ -12,6 +12,7 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 sourceSets {
     main {
         java.srcDirs '../common/src/main/java', '../version-1.20.1/src/main/java'
+        if (project.hasProperty('devTools')) { java.srcDir '../version-1.20.1/src/dev/java' }
         resources {
             srcDirs '../common/src/main/resources', '../version-1.20.1/src/main/resources'
             exclude 'data/kitted/tags/item/**'
@@ -49,7 +50,7 @@ dependencies {
     modImplementation "net.fabricmc:fabric-loader:${loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
     modImplementation "com.itmecasey:barelycore:${minecraft_version}-fabric-${barelycore_version}"
-    modImplementation "com.itmecasey:kitted-api:${minecraft_version}-fabric-${kitted_api_version}"
+    modcompileOnly "com.itmecasey:kitted-api:${minecraft_version}-fabric-${kitted_api_version}"
     modRuntimeOnly "com.itmecasey:kitted:${minecraft_version}-fabric-${kitted_version}"
     modLocalRuntime "teamreborn:energy:3.0.0"
     testImplementation platform('org.junit:junit-bom:5.11.4')

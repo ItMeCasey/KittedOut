@@ -13,6 +13,7 @@ sourceSets {
     main {
         java.srcDirs '../common/src/main/java', '../version-1.21.1/src/main/java'
         resources.srcDirs '../common/src/main/resources', '../version-1.21.1/src/main/resources'
+        if (project.hasProperty('devTools')) { java.srcDir '../version-1.21.1/src/dev/java' }
     }
     test { java.srcDir '../common/src/test/java' }
 }
@@ -40,7 +41,7 @@ repositories {
 
 dependencies {
     implementation "com.itmecasey:barelycore:${minecraft_version}-neoforge-${barelycore_version}"
-    implementation "com.itmecasey:kitted-api:${minecraft_version}-neoforge-${kitted_api_version}"
+    compileOnly "com.itmecasey:kitted-api:${minecraft_version}-neoforge-${kitted_api_version}"
     runtimeOnly "com.itmecasey:kitted:${minecraft_version}-neoforge-${kitted_version}"
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'

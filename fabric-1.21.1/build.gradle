@@ -13,6 +13,7 @@ sourceSets {
     main {
         java.srcDirs '../common/src/main/java', '../version-1.21.1/src/main/java'
         resources.srcDirs '../common/src/main/resources', '../version-1.21.1/src/main/resources'
+        if (project.hasProperty('devTools')) { java.srcDir '../version-1.21.1/src/dev/java' }
     }
     test { java.srcDir '../common/src/test/java' }
 }
@@ -43,7 +44,7 @@ dependencies {
     modImplementation "net.fabricmc:fabric-loader:${loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
     modImplementation "com.itmecasey:barelycore:${minecraft_version}-fabric-${barelycore_version}"
-    modImplementation "com.itmecasey:kitted-api:${minecraft_version}-fabric-${kitted_api_version}"
+    modcompileOnly "com.itmecasey:kitted-api:${minecraft_version}-fabric-${kitted_api_version}"
     modRuntimeOnly "com.itmecasey:kitted:${minecraft_version}-fabric-${kitted_version}"
     modLocalRuntime "teamreborn:energy:4.1.0"
     testImplementation platform('org.junit:junit-bom:5.11.4')
