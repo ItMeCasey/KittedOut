@@ -16,5 +16,5 @@ Spend: PixelLab, 18 subscription generations
 - [x] Relic Bench block, menu, and Barely Core screen (w:3)
 - [x] Kitted Out Guide book screen (Barely Core standard) (w:2)
 - [x] Open kittedout-api registry and IRelicPlugin ServiceLoader hook (w:2)
-- [~] Build, unit tests, Core check, headless self test, and smoke test (w:3)
+- [x] Build, unit tests, Core check, headless self test, and smoke test (w:3)
 - [ ] Playtest by Casey (w:2)
