@@ -1,0 +1,77 @@
+plugins {
+    id 'java-library'
+    id 'idea'
+    id 'net.minecraftforge.gradle' version '6.0.54'
+}
+
+base.archivesName = "${mod_id}-forge-mc${minecraft_version}"
+version = mod_version
+group = mod_group
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+sourceSets {
+    main {
+        java.srcDirs '../common/src/main/java', '../version-1.20.1/src/main/java'
+        resources {
+            srcDirs '../common/src/main/resources', '../version-1.20.1/src/main/resources'
+            exclude 'data/kitted/tags/item/**'
+            exclude 'data/kittedout/recipe/**'
+            exclude 'data/kittedout/loot_table/**'
+            exclude 'data/minecraft/tags/block/**'
+        }
+    }
+    test { java.srcDir '../common/src/test/java' }
+}
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    copyIdeResources = true
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            mods { "${mod_id}" { source sourceSets.main } }
+        }
+        client {}
+        server { args '--nogui' }
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'ItMeCasey Maven'
+        url = 'https://itmecasey.com/maven'
+        def imcUser = System.getenv('IMC_MAVEN_USER') ?: project.findProperty('imcMavenUser')
+        def imcPass = System.getenv('IMC_MAVEN_PASSWORD') ?: project.findProperty('imcMavenPassword')
+        if (imcUser && imcPass) { credentials { username = imcUser; password = imcPass } }
+        content { includeGroup 'com.itmecasey' }
+    }
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+    implementation fg.deobf("com.itmecasey:barelycore:${minecraft_version}-forge-${barelycore_version}")
+    implementation fg.deobf("com.itmecasey:kitted-api:${minecraft_version}-forge-${kitted_api_version}")
+    runtimeOnly fg.deobf("com.itmecasey:kitted:${minecraft_version}-forge-${kitted_version}")
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('jar', Jar).configure { finalizedBy 'reobfJar' }
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.withType(Test).configureEach { useJUnitPlatform() }
+
+var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    var replaceProperties = [
+        minecraft_version_range: minecraft_version_range, forge_version_range: forge_version_range,
+        barelycore_version: barelycore_version, kitted_version: kitted_version,
+        mod_id: mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version,
+        mod_authors: mod_authors, mod_description: mod_description,
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from 'src/main/templates'
+    into 'build/generated/sources/modMetadata'
+}
+sourceSets.main.resources.srcDir generateModMetadata

@@ -1,0 +1,24 @@
+{
+    "type":  "minecraft:crafting_shaped",
+    "category":  "equipment",
+    "pattern":  [
+                    " O ",
+                    "CEC",
+                    " O "
+                ],
+    "key":  {
+                "C":  {
+                          "item":  "minecraft:crying_obsidian"
+                      },
+                "E":  {
+                          "item":  "minecraft:ender_pearl"
+                      },
+                "O":  {
+                          "item":  "minecraft:obsidian"
+                      }
+            },
+    "result":  {
+                   "count":  1,
+                   "item":  "kittedout:void_anchor_charm"
+               }
+}

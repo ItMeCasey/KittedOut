@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "kittedout",
+  "version": "${version}",
+  "name": "${mod_name}",
+  "description": "${mod_description}",
+  "authors": ["${mod_authors}"],
+  "contact": {
+    "homepage": "https://itmecasey.com/wiki/kittedout/",
+    "sources": "https://github.com/ItMeCasey/KittedOut",
+    "issues": "https://github.com/ItMeCasey/KittedOut/issues"
+  },
+  "license": "${mod_license}",
+  "icon": "kittedout_icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.itmecasey.kittedout.fabric.FabricEntry"],
+    "client": ["com.itmecasey.kittedout.fabric.FabricClientEntry"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~${minecraft}",
+    "fabric-api": "*",
+    "barelycore": ">=${barelycore_version}",
+    "kitted": ">=${kitted_version}"
+  }
+}

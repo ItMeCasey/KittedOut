@@ -1,0 +1,27 @@
+{
+    "type":  "minecraft:crafting_shaped",
+    "category":  "equipment",
+    "pattern":  [
+                    "ICI",
+                    "IBI",
+                    "R R"
+                ],
+    "key":  {
+                "C":  {
+                          "item":  "minecraft:copper_block"
+                      },
+                "R":  {
+                          "item":  "minecraft:redstone_block"
+                      },
+                "B":  {
+                          "item":  "minecraft:blaze_rod"
+                      },
+                "I":  {
+                          "item":  "minecraft:iron_ingot"
+                      }
+            },
+    "result":  {
+                   "count":  1,
+                   "item":  "kittedout:boost_pack"
+               }
+}

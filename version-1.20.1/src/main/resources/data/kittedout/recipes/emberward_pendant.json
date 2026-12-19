@@ -1,0 +1,24 @@
+{
+    "type":  "minecraft:crafting_shaped",
+    "category":  "equipment",
+    "pattern":  [
+                    " C ",
+                    "OBO",
+                    " C "
+                ],
+    "key":  {
+                "C":  {
+                          "item":  "minecraft:copper_ingot"
+                      },
+                "O":  {
+                          "item":  "minecraft:obsidian"
+                      },
+                "B":  {
+                          "item":  "minecraft:blaze_powder"
+                      }
+            },
+    "result":  {
+                   "count":  1,
+                   "item":  "kittedout:emberward_pendant"
+               }
+}

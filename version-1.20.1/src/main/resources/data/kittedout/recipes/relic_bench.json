@@ -1,0 +1,30 @@
+{
+    "type":  "minecraft:crafting_shaped",
+    "category":  "misc",
+    "pattern":  [
+                    "AGA",
+                    "DCD",
+                    "SSS"
+                ],
+    "key":  {
+                "G":  {
+                          "item":  "minecraft:gold_ingot"
+                      },
+                "S":  {
+                          "item":  "minecraft:polished_deepslate"
+                      },
+                "D":  {
+                          "item":  "minecraft:dark_oak_planks"
+                      },
+                "C":  {
+                          "item":  "minecraft:crying_obsidian"
+                      },
+                "A":  {
+                          "item":  "minecraft:amethyst_shard"
+                      }
+            },
+    "result":  {
+                   "count":  1,
+                   "item":  "kittedout:relic_bench"
+               }
+}
