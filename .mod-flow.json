@@ -1,8 +1,9 @@
 {
-  "stage": "created",
+  "stage": "tested",
   "id": "kittedout",
   "name": "Kitted Out",
   "repo": "ItMeCasey/KittedOut",
   "private": false,
-  "approved": "yes"
+  "approved": "yes",
+  "tested_commit": "565eda3c184b3f0f2de2a5897560af0db2d47931"
 }
