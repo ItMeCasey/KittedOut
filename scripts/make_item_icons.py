@@ -9,7 +9,7 @@ Run from repo root:
 """
 import argparse
 import json
-import random
+import math
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
@@ -104,82 +104,32 @@ def write_item_jsons(item_id: str):
     (MODEL_DIR / f"{item_id}.json").write_text(json.dumps(item_model, indent=2) + "\n", encoding="utf-8")
 
 
-def write_active_sparkle(item_id: str, base_img: Image.Image):
-    """Generate a 12-frame 16x192 twinkling 4-point star SPARKLE strip matching Barely Core's MaterialEffect.SPARKLE."""
+def write_active_pulse(item_id: str, base_img: Image.Image):
+    """Generate a 12-frame 16x192 smooth sine-wave breathing PULSE strip matching Barely Core's MaterialEffect.PULSE."""
     frames = 12
     strip = Image.new("RGBA", (16, 16 * frames), (0, 0, 0, 0))
-    # Pick bright opaque pixels inside the sprite as sparkle anchor centers
-    opaque = []
-    for y in range(1, 15):
-        for x in range(1, 15):
-            r, g, b, a = base_img.getpixel((x, y))
-            if a == 255:
-                lum = 0.299 * r + 0.587 * g + 0.114 * b
-                opaque.append((lum, x, y))
-    opaque.sort(reverse=True)
-    if not opaque:
-        opaque = [(255.0, 8, 8)]
-
-    rng = random.Random(f"kittedout_sparkle_{item_id}")
-    # Choose 3 well-spaced anchor points favoring bright pixels
-    pool = opaque[:max(6, len(opaque) // 3)]
-    anchors = []
-    for _ in range(40):
-        if len(anchors) >= 3:
-            break
-        _, ax, ay = rng.choice(pool)
-        if all(abs(ax - bx) + abs(ay - by) >= 3 for bx, by, _ in anchors):
-            anchors.append((ax, ay, rng.randint(0, frames - 1)))
-    if not anchors:
-        _, ax, ay = opaque[0]
-        anchors.append((ax, ay, 0))
-
-    def blend(dst, rgb, alpha):
-        dr, dg, db, da = dst
-        if da == 0:
-            return (rgb[0], rgb[1], rgb[2], int(255 * alpha))
-        inv = 1.0 - alpha
-        return (
-            int(rgb[0] * alpha + dr * inv),
-            int(rgb[1] * alpha + dg * inv),
-            int(rgb[2] * alpha + db * inv),
-            255,
-        )
-
-    core_rgb = (255, 255, 255)
-    arm_rgb = (210, 248, 255)
-
     for f in range(frames):
+        t = 0.5 * (1.0 - math.cos(2.0 * math.pi * f / frames))  # 0.0 -> 1.0 -> 0.0
+        strength = 0.32 * t
         frame = base_img.copy()
         px = frame.load()
-        for ax, ay, phase in anchors:
-            step = (f - phase) % frames
-            if step == 0:
-                px[ax, ay] = blend(px[ax, ay], core_rgb, 0.55)
-            elif step == 1:
-                px[ax, ay] = blend(px[ax, ay], core_rgb, 0.95)
-                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                    nx, ny = ax + dx, ay + dy
-                    if 0 <= nx < 16 and 0 <= ny < 16:
-                        px[nx, ny] = blend(px[nx, ny], arm_rgb, 0.45)
-            elif step == 2:
-                px[ax, ay] = blend(px[ax, ay], core_rgb, 1.0)
-                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                    nx, ny = ax + dx, ay + dy
-                    if 0 <= nx < 16 and 0 <= ny < 16:
-                        px[nx, ny] = blend(px[nx, ny], arm_rgb, 0.72)
-            elif step == 3:
-                px[ax, ay] = blend(px[ax, ay], core_rgb, 0.65)
-                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                    nx, ny = ax + dx, ay + dy
-                    if 0 <= nx < 16 and 0 <= ny < 16:
-                        px[nx, ny] = blend(px[nx, ny], arm_rgb, 0.30)
+        for y in range(16):
+            for x in range(16):
+                r, g, b, a = px[x, y]
+                if a == 255:
+                    lum = 0.299 * r + 0.587 * g + 0.114 * b
+                    # Keep very dark outlines crisp so the 16x16 silhouette never washes out
+                    if lum >= 55:
+                        nr = min(255, int(r + (255 - r) * strength))
+                        ng = min(255, int(g + (255 - g) * strength))
+                        nb = min(255, int(b + (255 - b) * strength))
+                        px[x, y] = (nr, ng, nb, 255)
         strip.paste(frame, (0, f * 16))
 
     active_id = f"{item_id}_active"
     strip.save(TEX_DIR / f"{active_id}.png")
     (TEX_DIR / f"{active_id}.png.mcmeta").write_text(
-        json.dumps({"animation": {"frametime": 3, "interpolate": True}}, indent=2) + "\n",
+        json.dumps({"animation": {"frametime": 2, "interpolate": True}}, indent=2) + "\n",
         encoding="utf-8",
     )
     write_item_jsons(active_id)
@@ -301,7 +251,7 @@ def main():
         assert alphas.issubset({0, 255}), f"{item_id}: non-binary alpha {alphas}"
         write_item_jsons(item_id)
         if slot_cat != "guide":
-            write_active_sparkle(item_id, img)
+            write_active_pulse(item_id, img)
         rendered.append((item_id, label, slot_cat, img))
 
     sheet = build_contact_sheet(rendered)
