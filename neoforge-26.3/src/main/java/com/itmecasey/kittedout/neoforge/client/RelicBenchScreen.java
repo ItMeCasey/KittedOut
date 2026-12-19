@@ -27,12 +27,12 @@ public class RelicBenchScreen extends CoreContainerScreen<RelicBenchMenu> {
     protected void initWidgets() {
         int left = panelLeft();
         int top = panelTop();
-        addRenderableWidget(new TextButton(left + 44, top + 58, 44, 16,
+        addRenderableWidget(new TextButton(left + 44, top + 58, 44,
                 Component.translatable("gui.kittedout.bench.apply"),
-                btn -> BarelyCorePayloads.sendToServer(new KittedOutPayloads.BenchAction(menu.pos(), KittedOutPayloads.BenchAction.ACTION_APPLY))));
-        addRenderableWidget(new TextButton(left + 94, top + 58, 44, 16,
+                () -> BarelyCorePayloads.sendToServer(new KittedOutPayloads.BenchAction(menu.pos(), KittedOutPayloads.BenchAction.ACTION_APPLY))));
+        addRenderableWidget(new TextButton(left + 94, top + 58, 44,
                 Component.translatable("gui.kittedout.bench.toggle"),
-                btn -> BarelyCorePayloads.sendToServer(new KittedOutPayloads.BenchAction(menu.pos(), KittedOutPayloads.BenchAction.ACTION_TOGGLE))));
+                () -> BarelyCorePayloads.sendToServer(new KittedOutPayloads.BenchAction(menu.pos(), KittedOutPayloads.BenchAction.ACTION_TOGGLE))));
     }
 
     @Override

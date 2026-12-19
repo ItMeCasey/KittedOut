@@ -1,8 +1,5 @@
 package com.itmecasey.kittedout.neoforge;
 
-import com.itmecasey.barelycore.api.inventory.MenuTransfers;
-import com.itmecasey.barelycore.api.inventory.PlayerInventorySlots;
-import com.itmecasey.barelycore.api.inventory.SlotRange;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.Container;
@@ -17,8 +14,6 @@ import net.minecraft.world.item.ItemStack;
 public class RelicBenchMenu extends AbstractContainerMenu {
     public static final int WIDTH = 176;
     public static final int HEIGHT = 166;
-    private static final SlotRange BENCH_SLOTS = SlotRange.of(0, 2);
-    private static final SlotRange PLAYER_SLOTS = SlotRange.of(2, 38);
 
     private final Container container;
     private final BlockPos pos;
@@ -46,8 +41,16 @@ public class RelicBenchMenu extends AbstractContainerMenu {
         // Reagent / Fuel slot
         addSlot(new Slot(container, RelicBenchBlockEntity.SLOT_REAGENT, 116, 34));
 
-        // Player inventory (3x9 + hotbar)
-        PlayerInventorySlots.add(this::addSlot, playerInv, 8, 84);
+        // Player inventory (3x9)
+        for (int row = 0; row < 3; row++) {
+            for (int col = 0; col < 9; col++) {
+                addSlot(new Slot(playerInv, col + row * 9 + 9, 8 + col * 18, 84 + row * 18));
+            }
+        }
+        // Hotbar (1x9)
+        for (int col = 0; col < 9; col++) {
+            addSlot(new Slot(playerInv, col, 8 + col * 18, 142));
+        }
     }
 
     public BlockPos pos() {
@@ -69,6 +72,24 @@ public class RelicBenchMenu extends AbstractContainerMenu {
 
     @Override
     public ItemStack quickMoveStack(Player player, int index) {
-        return MenuTransfers.quickMove(this, index, BENCH_SLOTS, PLAYER_SLOTS);
+        ItemStack copy = ItemStack.EMPTY;
+        Slot slot = slots.get(index);
+        if (slot != null && slot.hasItem()) {
+            ItemStack current = slot.getItem();
+            copy = current.copy();
+            if (index < 2) {
+                if (!moveItemStackTo(current, 2, 38, true)) {
+                    return ItemStack.EMPTY;
+                }
+            } else if (!moveItemStackTo(current, 0, 2, false)) {
+                return ItemStack.EMPTY;
+            }
+            if (current.isEmpty()) {
+                slot.setByPlayer(ItemStack.EMPTY);
+            } else {
+                slot.setChanged();
+            }
+        }
+        return copy;
     }
 }

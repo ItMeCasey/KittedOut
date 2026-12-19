@@ -127,19 +127,19 @@ public class GuideScreen extends CoreContainerScreen<GuideMenu> {
         for (int i = 0; i < chapters.size(); i++) {
             final int idx = i;
             Chapter ch = chapters.get(i);
-            addRenderableWidget(new TextButton(left + 6, y, SIDE - 12, 17,
+            addRenderableWidget(new TextButton(left + 6, y, SIDE - 12,
                     Component.translatable("book.kittedout.chapter." + ch.key),
-                    btn -> {
+                    () -> {
                         chapterIdx = idx;
                         pageIdx = 0;
                         syncRecipe();
                     }));
             y += 19;
         }
-        prevBtn = addRenderableWidget(GlyphButton.plain(left + BODY_X + 60, top + HEIGHT - 22, 16, 16,
-                Glyph.CHEVRON_LEFT, btn -> stepPage(-1)));
-        nextBtn = addRenderableWidget(GlyphButton.plain(left + WIDTH - 84, top + HEIGHT - 22, 16, 16,
-                Glyph.CHEVRON_RIGHT, btn -> stepPage(1)));
+        prevBtn = addRenderableWidget(GlyphButton.plain(left + BODY_X + 60, top + HEIGHT - 22, 16,
+                Glyph.CHEVRON_LEFT, () -> false, () -> stepPage(-1), Component.literal("Previous")));
+        nextBtn = addRenderableWidget(GlyphButton.plain(left + WIDTH - 84, top + HEIGHT - 22, 16,
+                Glyph.CHEVRON_RIGHT, () -> false, () -> stepPage(1), Component.literal("Next")));
         syncRecipe();
     }
 
@@ -198,7 +198,7 @@ public class GuideScreen extends CoreContainerScreen<GuideMenu> {
             var lines = font.split(Component.literal(body), BODY_WIDTH);
             int ty = 44;
             for (var line : lines) {
-                canvas.text(line, BODY_X, ty, canvas.color(Color.TEXT));
+                canvas.raw().text(canvas.font(), line, BODY_X, ty, canvas.color(Color.TEXT), false);
                 ty += 11;
             }
         } else {

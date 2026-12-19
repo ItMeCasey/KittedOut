@@ -11,6 +11,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
+import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -88,7 +89,7 @@ public final class KittedOutPayloads {
                 double lift = Math.min(0.45 + 0.08 * (tier - 1), v.y + 0.14);
                 player.setDeltaMovement(v.x + look.x * 0.035, lift, v.z + look.z * 0.035);
                 player.fallDistance = 0.0;
-                player.hurtMarked = true;
+                player.connection.send(new ClientboundSetEntityMotionPacket(player));
                 ServerLevel sl = player.level();
                 sl.sendParticles(ParticleTypes.FLAME, player.getX(), player.getY() + 0.4, player.getZ(), 2, 0.15, 0.05, 0.15, 0.02);
                 if (sl.getGameTime() % 6 == 0) {

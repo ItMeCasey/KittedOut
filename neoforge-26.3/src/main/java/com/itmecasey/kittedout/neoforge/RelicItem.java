@@ -14,6 +14,7 @@ import java.util.function.Consumer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -242,7 +243,7 @@ public class RelicItem extends Item implements IAccessoryItem {
                     double cap = -0.14 + (tier - 1) * 0.025;
                     player.setDeltaMovement(v.x * 1.01, Math.max(v.y, cap), v.z * 1.01);
                     player.fallDistance = 0.0;
-                    player.hurtMarked = true;
+                    player.connection.send(new ClientboundSetEntityMotionPacket(player));
                 }
             }
             case BOOST_PACK -> {
@@ -257,7 +258,7 @@ public class RelicItem extends Item implements IAccessoryItem {
                     if (v.y < 0.2) {
                         player.setDeltaMovement(v.x, 0.22 + (tier - 1) * 0.04, v.z);
                         player.fallDistance = 0.0;
-                        player.hurtMarked = true;
+                        player.connection.send(new ClientboundSetEntityMotionPacket(player));
                     }
                 }
             }
@@ -274,7 +275,7 @@ public class RelicItem extends Item implements IAccessoryItem {
                 if (!player.onGround() && player.isShiftKeyDown() && player.getDeltaMovement().y < -0.12) {
                     Vec3 v = player.getDeltaMovement();
                     player.setDeltaMovement(v.x, -0.12, v.z);
-                    player.hurtMarked = true;
+                    player.connection.send(new ClientboundSetEntityMotionPacket(player));
                 }
             }
             case PHANTOM_CLOAK -> {
@@ -303,7 +304,6 @@ public class RelicItem extends Item implements IAccessoryItem {
         double distSq = delta.lengthSqr();
         if (distSq > 0.04) {
             entity.setDeltaMovement(entity.getDeltaMovement().add(delta.normalize().scale(Math.min(strength, Math.sqrt(distSq)))));
-            entity.hurtMarked = true;
         }
     }
 
