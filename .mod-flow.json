@@ -1,10 +1,14 @@
 {
-  "stage": "tested",
+  "stage": "played",
   "id": "kittedout",
   "name": "Kitted Out",
   "repo": "ItMeCasey/KittedOut",
   "private": false,
   "approved": "yes",
   "tested_commit": "413f9374a60376607251e7d105d9d3505cc11917",
-  "smoked_commit": "413f9374a60376607251e7d105d9d3505cc11917"
+  "smoked_commit": "413f9374a60376607251e7d105d9d3505cc11917",
+  "played": {
+    "date": "2026-12-19",
+    "quote": "It looks GREAT!"
+  }
 }
