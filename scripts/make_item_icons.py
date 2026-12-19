@@ -104,43 +104,82 @@ def write_item_jsons(item_id: str):
     (MODEL_DIR / f"{item_id}.json").write_text(json.dumps(item_model, indent=2) + "\n", encoding="utf-8")
 
 
-def write_active_sparks(item_id: str, base_img: Image.Image):
-    """Generate an 8-frame 16x128 animated SPARKS sprite strip matching Barely Core's MaterialEffect.SPARKS."""
-    frames = 8
+def write_active_sparkle(item_id: str, base_img: Image.Image):
+    """Generate a 12-frame 16x192 twinkling 4-point star SPARKLE strip matching Barely Core's MaterialEffect.SPARKLE."""
+    frames = 12
     strip = Image.new("RGBA", (16, 16 * frames), (0, 0, 0, 0))
-    # Find opaque border-adjacent pixels where sparks can dance cleanly
-    candidates = []
-    for y in range(16):
-        for x in range(16):
-            if base_img.getpixel((x, y))[3] == 255:
-                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                    nx, ny = x + dx, y + dy
-                    if 0 <= nx < 16 and 0 <= ny < 16 and base_img.getpixel((nx, ny))[3] == 0:
-                        candidates.append((nx, ny))
-    candidates = sorted(set(candidates))
-    if not candidates:
-        candidates = [(x, y) for y in range(16) for x in range(16) if base_img.getpixel((x, y))[3] == 255]
+    # Pick bright opaque pixels inside the sprite as sparkle anchor centers
+    opaque = []
+    for y in range(1, 15):
+        for x in range(1, 15):
+            r, g, b, a = base_img.getpixel((x, y))
+            if a == 255:
+                lum = 0.299 * r + 0.587 * g + 0.114 * b
+                opaque.append((lum, x, y))
+    opaque.sort(reverse=True)
+    if not opaque:
+        opaque = [(255.0, 8, 8)]
 
-    spark_colors = [
-        (255, 255, 255, 255),
-        (180, 246, 255, 255),
-        (80, 224, 244, 255),
-        (255, 242, 168, 255),
-    ]
-    rng = random.Random(f"kittedout_sparks_{item_id}")
+    rng = random.Random(f"kittedout_sparkle_{item_id}")
+    # Choose 3 well-spaced anchor points favoring bright pixels
+    pool = opaque[:max(6, len(opaque) // 3)]
+    anchors = []
+    for _ in range(40):
+        if len(anchors) >= 3:
+            break
+        _, ax, ay = rng.choice(pool)
+        if all(abs(ax - bx) + abs(ay - by) >= 3 for bx, by, _ in anchors):
+            anchors.append((ax, ay, rng.randint(0, frames - 1)))
+    if not anchors:
+        _, ax, ay = opaque[0]
+        anchors.append((ax, ay, 0))
+
+    def blend(dst, rgb, alpha):
+        dr, dg, db, da = dst
+        if da == 0:
+            return (rgb[0], rgb[1], rgb[2], int(255 * alpha))
+        inv = 1.0 - alpha
+        return (
+            int(rgb[0] * alpha + dr * inv),
+            int(rgb[1] * alpha + dg * inv),
+            int(rgb[2] * alpha + db * inv),
+            255,
+        )
+
+    core_rgb = (255, 255, 255)
+    arm_rgb = (210, 248, 255)
+
     for f in range(frames):
         frame = base_img.copy()
         px = frame.load()
-        count = rng.randint(2, 4)
-        for _ in range(count):
-            sx, sy = rng.choice(candidates)
-            px[sx, sy] = rng.choice(spark_colors)
+        for ax, ay, phase in anchors:
+            step = (f - phase) % frames
+            if step == 0:
+                px[ax, ay] = blend(px[ax, ay], core_rgb, 0.55)
+            elif step == 1:
+                px[ax, ay] = blend(px[ax, ay], core_rgb, 0.95)
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    nx, ny = ax + dx, ay + dy
+                    if 0 <= nx < 16 and 0 <= ny < 16:
+                        px[nx, ny] = blend(px[nx, ny], arm_rgb, 0.45)
+            elif step == 2:
+                px[ax, ay] = blend(px[ax, ay], core_rgb, 1.0)
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    nx, ny = ax + dx, ay + dy
+                    if 0 <= nx < 16 and 0 <= ny < 16:
+                        px[nx, ny] = blend(px[nx, ny], arm_rgb, 0.72)
+            elif step == 3:
+                px[ax, ay] = blend(px[ax, ay], core_rgb, 0.65)
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    nx, ny = ax + dx, ay + dy
+                    if 0 <= nx < 16 and 0 <= ny < 16:
+                        px[nx, ny] = blend(px[nx, ny], arm_rgb, 0.30)
         strip.paste(frame, (0, f * 16))
 
     active_id = f"{item_id}_active"
     strip.save(TEX_DIR / f"{active_id}.png")
     (TEX_DIR / f"{active_id}.png.mcmeta").write_text(
-        json.dumps({"animation": {"frametime": 2, "interpolate": False}}, indent=2) + "\n",
+        json.dumps({"animation": {"frametime": 3, "interpolate": True}}, indent=2) + "\n",
         encoding="utf-8",
     )
     write_item_jsons(active_id)
@@ -262,7 +301,7 @@ def main():
         assert alphas.issubset({0, 255}), f"{item_id}: non-binary alpha {alphas}"
         write_item_jsons(item_id)
         if slot_cat != "guide":
-            write_active_sparks(item_id, img)
+            write_active_sparkle(item_id, img)
         rendered.append((item_id, label, slot_cat, img))
 
     sheet = build_contact_sheet(rendered)
