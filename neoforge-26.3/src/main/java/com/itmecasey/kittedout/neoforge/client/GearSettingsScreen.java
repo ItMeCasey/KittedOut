@@ -24,7 +24,7 @@ import net.minecraft.world.item.ItemStack;
  * the player to toggle and inspect settings for each worn relic.
  */
 public class GearSettingsScreen extends CoreScreen {
-    private static final int WIDTH = 240;
+    private static final int WIDTH = 184;
     private static final int HEIGHT = 216;
     private static final int ROW_H = 24;
     private static final int MAX_VISIBLE = 7;
