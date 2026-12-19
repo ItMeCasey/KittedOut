@@ -18,7 +18,7 @@ public final class KittedOutConfig {
     }
 
     public static void register() {
-        var b = BarelyCoreConfigs.builder(ModInfo.ID, BarelyCoreConfigs.Side.SYNCED, "common");
+        var b = BarelyCoreConfigs.builder(ModInfo.ID, BarelyCoreConfigs.Side.SYNCED, "kittedout-common.toml");
         b.push("relics");
         MAGNET_RADIUS = b.comment("Base Magnet Ring pull radius in blocks (adds +3 per tier).")
                 .define("magnetRadius", 7, 1, 24);
