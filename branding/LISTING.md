@@ -7,7 +7,7 @@
 | Class / category | Mods; Armor, Tools, and Weapons; also Adventure and RPG, Utility & QoL |
 | License | MIT |
 | Environment | Client and Server (needed on both) |
-| Project id | (pending CurseForge create) |
+| Project id | 1886912 |
 | Logo | `branding/icon/icon_512.png` |
 | Summary (max 250) | Fourteen adventure relics across every Kitted slot, a Relic Bench for upgrades, and a quick-toggle gear settings screen. |
 | Description | `curseforge/DESCRIPTION.md` (Markdown) |

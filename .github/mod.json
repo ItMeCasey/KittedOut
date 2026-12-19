@@ -2,9 +2,10 @@
   "id": "kittedout",
   "name": "Kitted Out",
   "curseforge": {
-    "project_id": 0,
+    "project_id": 1886912,
     "requires": [
-      "barely-core"
+      "barely-core",
+      "kitted"
     ]
   },
   "selftest": {
