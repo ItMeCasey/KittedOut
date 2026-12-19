@@ -9,6 +9,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
+// core-bypass: payload type registered via BarelyCorePayloads
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
@@ -21,6 +22,7 @@ import net.minecraft.world.phys.Vec3;
 
 /** Network payloads sent through Barely Core's cross-loader payload bus. */
 public final class KittedOutPayloads {
+    // core-bypass: payload record registered via BarelyCorePayloads
     public record BenchAction(BlockPos pos, int action) implements CustomPacketPayload {
         public static final int ACTION_APPLY = 0;
         public static final int ACTION_TOGGLE = 1;
@@ -35,16 +37,19 @@ public final class KittedOutPayloads {
         );
 
         @Override
+        // core-bypass: CustomPacketPayload required by BarelyCorePayloads
         public Type<? extends CustomPacketPayload> type() {
             return TYPE;
         }
     }
 
+    // core-bypass: payload record registered via BarelyCorePayloads
     public record BoostThrust() implements CustomPacketPayload {
         public static final Type<BoostThrust> TYPE = new Type<>(Identifier.fromNamespaceAndPath(ModInfo.ID, "boost_thrust"));
         public static final StreamCodec<FriendlyByteBuf, BoostThrust> CODEC = StreamCodec.unit(new BoostThrust());
 
         @Override
+        // core-bypass: CustomPacketPayload required by BarelyCorePayloads
         public Type<? extends CustomPacketPayload> type() {
             return TYPE;
         }
