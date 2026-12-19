@@ -373,7 +373,7 @@ public class RelicItem extends Item implements IAccessoryItem {
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
         boolean enabled = isEnabled(stack);
         int tier = getTier(stack);
-        tooltip.accept(Component.translatable("tooltip.kittedout.slot", Component.translatable("slot.kitted." + kind.slot()))
+        tooltip.accept(Component.translatable("tooltip.kittedout.slot", Component.translatable("kitted.slot.kitted." + kind.slot()))
                 .withStyle(ChatFormatting.GRAY));
         tooltip.accept(Component.translatable("tooltip.kittedout.tier", tier,
                 Component.translatable(enabled ? "screen.kittedout.gear_settings.on" : "screen.kittedout.gear_settings.off"))

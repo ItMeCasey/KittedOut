@@ -3,6 +3,7 @@ package com.itmecasey.kittedout.neoforge.client;
 import com.itmecasey.barelycore.api.client.Canvas;
 import com.itmecasey.barelycore.api.client.Panels;
 import com.itmecasey.barelycore.api.client.screen.CoreScreen;
+import com.itmecasey.barelycore.api.client.widget.SlideSwitch;
 import com.itmecasey.barelycore.api.client.widget.TextButton;
 import com.itmecasey.barelycore.api.network.BarelyCorePayloads;
 import com.itmecasey.barelycore.api.theme.Theme.Color;
@@ -42,7 +43,6 @@ public class GearSettingsScreen extends CoreScreen {
     }
 
     private final List<Entry> entries = new ArrayList<>();
-    private final List<TextButton> toggleButtons = new ArrayList<>();
 
     public GearSettingsScreen() {
         super(Component.translatable("screen.kittedout.gear_settings"), WIDTH, HEIGHT);
@@ -51,7 +51,6 @@ public class GearSettingsScreen extends CoreScreen {
     @Override
     protected void initWidgets() {
         entries.clear();
-        toggleButtons.clear();
         Player player = Minecraft.getInstance().player;
         if (player != null) {
             for (Identifier slotId : KITTED_SLOTS) {
@@ -73,29 +72,20 @@ public class GearSettingsScreen extends CoreScreen {
             Entry entry = entries.get(i);
             int y = rowTop + i * ROW_H;
             if (entry.stack().getItem() instanceof RelicItem) {
-                final TextButton[] holder = new TextButton[1];
-                TextButton btn = new TextButton(left + WIDTH - 54, y + 4, 44,
-                        toggleLabel(RelicItem.isEnabled(entry.stack())),
+                addRenderableWidget(new SlideSwitch(
+                        left + WIDTH - SlideSwitch.WIDTH - 10,
+                        y + 6,
+                        () -> RelicItem.isEnabled(entry.stack()),
                         () -> {
-                            boolean next = !RelicItem.isEnabled(entry.stack());
-                            RelicItem.setEnabled(entry.stack(), next);
-                            holder[0].setMessage(toggleLabel(next));
+                            RelicItem.setEnabled(entry.stack(), !RelicItem.isEnabled(entry.stack()));
                             BarelyCorePayloads.sendToServer(new KittedOutPayloads.GearToggle(entry.slotId(), entry.slotIndex()));
-                        });
-                holder[0] = btn;
-                addRenderableWidget(btn);
-                toggleButtons.add(btn);
-            } else {
-                toggleButtons.add(null);
+                        },
+                        Component.empty()));
             }
         }
 
         addRenderableWidget(new TextButton(left + (WIDTH - 64) / 2, top + HEIGHT - 22, 64,
                 Component.translatable("gui.done"), this::onClose));
-    }
-
-    private static Component toggleLabel(boolean enabled) {
-        return Component.translatable(enabled ? "screen.kittedout.gear_settings.on" : "screen.kittedout.gear_settings.off");
     }
 
     @Override
@@ -118,7 +108,7 @@ public class GearSettingsScreen extends CoreScreen {
             Panels.slot(canvas, left + 9, y + 2);
             canvas.item(entry.stack(), left + 10, y + 3);
             canvas.text(entry.stack().getHoverName(), left + 32, y + 2, canvas.color(Color.TEXT));
-            Component slotName = Component.translatable("slot.kitted." + entry.slotId().getPath());
+            Component slotName = Component.translatable("kitted.slot." + entry.slotId().getNamespace() + "." + entry.slotId().getPath());
             Component subtitle;
             if (entry.stack().getItem() instanceof RelicItem relic) {
                 int tier = RelicItem.getTier(entry.stack());
