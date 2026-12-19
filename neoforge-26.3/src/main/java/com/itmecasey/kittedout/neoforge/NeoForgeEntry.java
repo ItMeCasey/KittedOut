@@ -17,7 +17,6 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLEnvironment;
 
@@ -26,7 +25,7 @@ public final class NeoForgeEntry {
     private static final Identifier CHARM_SLOT = Identifier.fromNamespaceAndPath("kitted", "charm");
     private static final Identifier CAPE_SLOT = Identifier.fromNamespaceAndPath("kitted", "cape");
 
-    public NeoForgeEntry(IEventBus modBus) {
+    public NeoForgeEntry() {
         KittedOutConfig.register();
         KittedOutContent.init();
         KittedOutPayloads.register();
@@ -74,7 +73,7 @@ public final class NeoForgeEntry {
         BarelyCoreEvents.playerLeave(player -> RelicItem.clearPlayerState(player.getUUID()));
 
         if (FMLEnvironment.getDist() == Dist.CLIENT) {
-            KittedOutClient.init(modBus);
+            KittedOutClient.init();
         }
 
         if (System.getenv("MOD_SELFTEST") != null) {

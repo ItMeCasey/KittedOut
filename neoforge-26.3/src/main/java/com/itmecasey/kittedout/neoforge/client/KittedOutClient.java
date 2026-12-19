@@ -10,13 +10,13 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 
 /** Client-only wiring for screens, guide book opener, gear settings keybind, and Boost Pack jump thrust. */
 public final class KittedOutClient {
+    // core-bypass: KeyMapping.Category instance passed into KeyMapping for BarelyCoreClient.keyMapping
     private static final KeyMapping.Category KEY_CATEGORY = new KeyMapping.Category(
             Identifier.fromNamespaceAndPath(ModInfo.ID, "main"));
+    // core-bypass: KeyMapping instance registered via BarelyCoreClient.keyMapping
     private static final KeyMapping GEAR_SETTINGS_KEY = new KeyMapping(
             "key.kittedout.gear_settings",
             InputConstants.Type.KEYBOARD,
@@ -26,19 +26,15 @@ public final class KittedOutClient {
     private KittedOutClient() {
     }
 
-    public static void init(IEventBus modBus) {
-        modBus.addListener(RegisterKeyMappingsEvent.class, event -> {
-            event.registerCategory(KEY_CATEGORY);
-            event.register(GEAR_SETTINGS_KEY);
-        });
+    public static void init() {
         BarelyCoreClient.screen(KittedOutContent.RELIC_BENCH_MENU, RelicBenchScreen::new);
         GuideBookItem.opener = () -> Minecraft.getInstance().gui.setScreen(new GuideScreen());
-        BarelyCoreClient.tick(mc -> {
-            while (GEAR_SETTINGS_KEY.consumeClick()) {
-                if (mc.player != null && mc.gui.screen() == null) {
-                    mc.gui.setScreen(new GearSettingsScreen());
-                }
+        BarelyCoreClient.keyMapping(GEAR_SETTINGS_KEY, mc -> {
+            if (mc.player != null && mc.gui.screen() == null) {
+                mc.gui.setScreen(new GearSettingsScreen());
             }
+        });
+        BarelyCoreClient.tick(mc -> {
             if (mc.player != null && mc.gui.screen() == null && !mc.player.onGround()
                     && mc.options.keyJump.isDown() && !mc.player.getAbilities().flying) {
                 BarelyCorePayloads.sendToServer(new KittedOutPayloads.BoostThrust());
