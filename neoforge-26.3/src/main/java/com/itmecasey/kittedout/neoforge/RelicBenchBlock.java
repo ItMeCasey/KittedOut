@@ -54,8 +54,9 @@ public class RelicBenchBlock extends Block implements EntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!level.isClientSide() && player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof MenuProvider provider) {
-            sp.openMenu(provider, pos);
+        if (!level.isClientSide() && player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof RelicBenchBlockEntity be) {
+            KittedOutContent.RELIC_BENCH_MENU.open(sp, be.getDisplayName(), pos,
+                    (windowId, inv, p) -> new RelicBenchMenu(windowId, inv, be));
         }
         return InteractionResult.SUCCESS;
     }

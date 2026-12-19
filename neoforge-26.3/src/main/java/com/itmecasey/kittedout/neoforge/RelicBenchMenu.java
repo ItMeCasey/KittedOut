@@ -1,7 +1,6 @@
 package com.itmecasey.kittedout.neoforge;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -18,8 +17,8 @@ public class RelicBenchMenu extends AbstractContainerMenu {
     private final Container container;
     private final BlockPos pos;
 
-    public RelicBenchMenu(int containerId, Inventory playerInv, FriendlyByteBuf buf) {
-        this(containerId, playerInv, new SimpleContainer(2), buf.readBlockPos());
+    public RelicBenchMenu(int containerId, Inventory playerInv, BlockPos pos) {
+        this(containerId, playerInv, new SimpleContainer(2), pos);
     }
 
     public RelicBenchMenu(int containerId, Inventory playerInv, RelicBenchBlockEntity be) {
@@ -27,7 +26,7 @@ public class RelicBenchMenu extends AbstractContainerMenu {
     }
 
     private RelicBenchMenu(int containerId, Inventory playerInv, Container container, BlockPos pos) {
-        super(KittedOutContent.RELIC_BENCH_MENU.get(), containerId);
+        super(KittedOutContent.RELIC_BENCH_MENU.type(), containerId);
         this.container = container;
         this.pos = pos;
 

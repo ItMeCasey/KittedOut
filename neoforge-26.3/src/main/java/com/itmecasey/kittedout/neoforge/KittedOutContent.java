@@ -7,10 +7,10 @@ import com.itmecasey.kittedout.ModInfo;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.function.Supplier;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
@@ -52,11 +52,11 @@ public final class KittedOutContent {
             id -> BarelyCoreRegistrations.blockEntityType(RelicBenchBlockEntity::new, RELIC_BENCH.get())
     );
 
-    public static final Supplier<MenuType<RelicBenchMenu>> RELIC_BENCH_MENU = BarelyCoreRegistrations.register(
+    public static final BarelyCoreMenu<RelicBenchMenu, BlockPos> RELIC_BENCH_MENU = BarelyCoreMenu.register(
             ModInfo.ID,
-            Registries.MENU,
             "relic_bench",
-            id -> BarelyCoreMenu.type((windowId, inv, buf) -> new RelicBenchMenu(windowId, inv, buf))
+            BlockPos.STREAM_CODEC,
+            RelicBenchMenu::new
     );
 
     public static final Supplier<Item> GUIDE_BOOK = BarelyCoreRegistrations.register(
@@ -88,7 +88,7 @@ public final class KittedOutContent {
             "main",
             Component.translatable("itemGroup.kittedout"),
             () -> RELICS.get(RelicKind.SKYBOUND_RING).get(),
-            (params, output) -> {
+            output -> {
                 output.accept(RELIC_BENCH_ITEM.get());
                 output.accept(GUIDE_BOOK.get());
                 for (RelicKind kind : RelicKind.values()) {
