@@ -9,6 +9,7 @@ import net.minecraft.world.item.ItemStack;
 /** Client-only menu backing the Guide Book's locked recipe display slots. */
 public class GuideMenu extends AbstractContainerMenu {
     private final SimpleContainer grid = new SimpleContainer(10);
+    private boolean showingRecipe;
 
     public GuideMenu() {
         super(null, -1);
@@ -23,6 +24,7 @@ public class GuideMenu extends AbstractContainerMenu {
     }
 
     public void showRecipe(ItemStack[] cells, ItemStack result) {
+        showingRecipe = true;
         for (int i = 0; i < 9; i++) {
             grid.setItem(i, (cells != null && i < cells.length && cells[i] != null) ? cells[i] : ItemStack.EMPTY);
         }
@@ -30,6 +32,7 @@ public class GuideMenu extends AbstractContainerMenu {
     }
 
     public void clearRecipe() {
+        showingRecipe = false;
         for (int i = 0; i < 10; i++) {
             grid.setItem(i, ItemStack.EMPTY);
         }
@@ -45,9 +48,14 @@ public class GuideMenu extends AbstractContainerMenu {
         return ItemStack.EMPTY;
     }
 
-    private static final class LockedSlot extends Slot {
+    private final class LockedSlot extends Slot {
         LockedSlot(SimpleContainer container, int slot, int x, int y) {
             super(container, slot, x, y);
+        }
+
+        @Override
+        public boolean isActive() {
+            return showingRecipe;
         }
 
         @Override

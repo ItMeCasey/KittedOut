@@ -83,5 +83,12 @@ public final class NeoForgeEntry {
                 throw new IllegalStateException("MOD_SELFTEST is set but the self test is not in this build (run with -PdevTools)", e);
             }
         }
+        if (Boolean.getBoolean("kittedout.showcase") || System.getenv("KITTEDOUT_BUILD_SHOWCASE") != null) {
+            try {
+                Class.forName("com.itmecasey.kittedout.neoforge.dev.ShowcaseSetup").getMethod("install").invoke(null);
+            } catch (ReflectiveOperationException e) {
+                throw new IllegalStateException("kittedout.showcase is set but ShowcaseSetup is not in this build (run with -PdevTools)", e);
+            }
+        }
     }
 }

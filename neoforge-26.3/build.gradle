@@ -36,6 +36,10 @@ neoForge {
         }
         client {
             client()
+            if (project.hasProperty('showcase')) {
+                systemProperty 'kittedout.showcase', 'true'
+                programArguments.addAll(['--quickPlaySingleplayer', 'KittedOutShowcase'])
+            }
         }
         server {
             server()

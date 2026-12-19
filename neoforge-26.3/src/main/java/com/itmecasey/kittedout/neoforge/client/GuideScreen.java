@@ -190,8 +190,8 @@ public class GuideScreen extends CoreContainerScreen<GuideMenu> {
         Component pageTitle = p.result != null
                 ? p.result.getHoverName()
                 : Component.translatable("book.kittedout." + p.key + ".title");
-        canvas.text(pageTitle, BODY_X, 24, ACCENT);
-        canvas.fill(BODY_X, 36, WIDTH - 10, 37, ACCENT);
+        canvas.text(pageTitle, BODY_X, 24, canvas.color(Color.TEXT));
+        canvas.fill(BODY_X, 36, WIDTH - 10, 37, canvas.color(Color.TEXT_MUTED));
 
         if (p.result == null) {
             String body = Component.translatable("book.kittedout." + p.key).getString();
@@ -202,7 +202,7 @@ public class GuideScreen extends CoreContainerScreen<GuideMenu> {
                 ty += 11;
             }
         } else {
-            canvas.text(Component.literal("->"), BODY_X + 86, RECIPE_Y + 22, ACCENT);
+            canvas.text(Component.literal("->"), BODY_X + 86, RECIPE_Y + 22, canvas.color(Color.TEXT));
         }
 
         String counter = (pageIdx + 1) + " / " + ch.pages.size();

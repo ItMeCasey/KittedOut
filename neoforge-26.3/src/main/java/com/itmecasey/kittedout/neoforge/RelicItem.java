@@ -3,6 +3,7 @@ package com.itmecasey.kittedout.neoforge;
 import com.itmecasey.kitted.api.AccessoryModifier;
 import com.itmecasey.kitted.api.IAccessoryItem;
 import com.itmecasey.kitted.api.SlotContext;
+import com.itmecasey.kittedout.ModInfo;
 import com.itmecasey.kittedout.RelicLogic;
 import com.itmecasey.kittedout.api.RelicTier;
 import java.util.ArrayList;
@@ -13,8 +14,10 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -66,6 +69,20 @@ public class RelicItem extends Item implements IAccessoryItem {
 
     public static void setEnabled(ItemStack stack, boolean enabled) {
         stack.set(KittedOutComponents.ENABLED.get(), enabled);
+        if (stack.getItem() instanceof RelicItem r) {
+            syncVisualModel(stack, r.kind(), enabled);
+        }
+    }
+
+    public static void syncVisualModel(ItemStack stack, RelicKind kind, boolean enabled) {
+        stack.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath(ModInfo.ID, enabled ? kind.id() + "_active" : kind.id()));
+    }
+
+    @Override
+    public ItemStack getDefaultInstance() {
+        ItemStack stack = super.getDefaultInstance();
+        setEnabled(stack, true);
+        return stack;
     }
 
     public static int getTier(ItemStack stack) {

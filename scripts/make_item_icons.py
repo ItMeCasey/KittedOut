@@ -9,6 +9,7 @@ Run from repo root:
 """
 import argparse
 import json
+import random
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
@@ -101,6 +102,48 @@ def write_item_jsons(item_id: str):
         },
     }
     (MODEL_DIR / f"{item_id}.json").write_text(json.dumps(item_model, indent=2) + "\n", encoding="utf-8")
+
+
+def write_active_sparks(item_id: str, base_img: Image.Image):
+    """Generate an 8-frame 16x128 animated SPARKS sprite strip matching Barely Core's MaterialEffect.SPARKS."""
+    frames = 8
+    strip = Image.new("RGBA", (16, 16 * frames), (0, 0, 0, 0))
+    # Find opaque border-adjacent pixels where sparks can dance cleanly
+    candidates = []
+    for y in range(16):
+        for x in range(16):
+            if base_img.getpixel((x, y))[3] == 255:
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    nx, ny = x + dx, y + dy
+                    if 0 <= nx < 16 and 0 <= ny < 16 and base_img.getpixel((nx, ny))[3] == 0:
+                        candidates.append((nx, ny))
+    candidates = sorted(set(candidates))
+    if not candidates:
+        candidates = [(x, y) for y in range(16) for x in range(16) if base_img.getpixel((x, y))[3] == 255]
+
+    spark_colors = [
+        (255, 255, 255, 255),
+        (180, 246, 255, 255),
+        (80, 224, 244, 255),
+        (255, 242, 168, 255),
+    ]
+    rng = random.Random(f"kittedout_sparks_{item_id}")
+    for f in range(frames):
+        frame = base_img.copy()
+        px = frame.load()
+        count = rng.randint(2, 4)
+        for _ in range(count):
+            sx, sy = rng.choice(candidates)
+            px[sx, sy] = rng.choice(spark_colors)
+        strip.paste(frame, (0, f * 16))
+
+    active_id = f"{item_id}_active"
+    strip.save(TEX_DIR / f"{active_id}.png")
+    (TEX_DIR / f"{active_id}.png.mcmeta").write_text(
+        json.dumps({"animation": {"frametime": 2, "interpolate": False}}, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    write_item_jsons(active_id)
 
 
 def draw_mc_slot(draw, x, y, size):
@@ -218,6 +261,8 @@ def main():
         alphas = {img.getpixel((x, y))[3] for y in range(16) for x in range(16)}
         assert alphas.issubset({0, 255}), f"{item_id}: non-binary alpha {alphas}"
         write_item_jsons(item_id)
+        if slot_cat != "guide":
+            write_active_sparks(item_id, img)
         rendered.append((item_id, label, slot_cat, img))
 
     sheet = build_contact_sheet(rendered)

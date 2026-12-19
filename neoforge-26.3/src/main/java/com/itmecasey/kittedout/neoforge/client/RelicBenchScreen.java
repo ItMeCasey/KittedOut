@@ -45,16 +45,17 @@ public class RelicBenchScreen extends CoreContainerScreen<RelicBenchMenu> {
         if (stack.getItem() instanceof RelicItem relic) {
             int tier = RelicItem.getTier(stack);
             boolean on = RelicItem.isEnabled(stack);
-            canvas.text(Component.literal("T" + tier + " | " + (on ? "ON" : "OFF")), 68, 39, on ? 0xFF2EC4D6 : 0xFFA9A4C8);
+            canvas.text(Component.literal("T" + tier + " | " + (on ? "ON" : "OFF")), 68, 39,
+                    on ? canvas.color(Color.TEXT) : canvas.color(Color.TEXT_MUTED));
             if (relic.kind().hasCharges()) {
-                canvas.text(Component.literal(RelicItem.getCharges(stack) + "/" + KittedOutConfig.charmMaxCharges()), 68, 49, 0xFFF2C94C);
+                canvas.text(Component.literal(RelicItem.getCharges(stack) + "/" + KittedOutConfig.charmMaxCharges()), 68, 49, canvas.color(Color.TEXT));
             } else if (relic.kind().hasEnergy()) {
-                canvas.text(Component.literal(RelicItem.getEnergy(stack) + " FE"), 64, 49, 0xFFF2C94C);
+                canvas.text(Component.literal(RelicItem.getEnergy(stack) + " FE"), 64, 49, canvas.color(Color.TEXT));
             } else {
                 String id = BuiltInRegistries.ITEM.getKey(relic).toString();
                 Optional<RelicUpgradeDefinition> next = KittedOutApi.nextUpgrade(id, tier);
                 if (next.isPresent()) {
-                    canvas.text(Component.literal(next.get().xpCost() + " XP"), 72, 49, 0xFF8EF08E);
+                    canvas.text(Component.literal(next.get().xpCost() + " XP"), 72, 49, canvas.color(Color.TEXT_MUTED));
                 }
             }
         }
