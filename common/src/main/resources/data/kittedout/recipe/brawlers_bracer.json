@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "CGC",
+    "CEC",
+    " I "
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "G": "minecraft:gold_ingot",
+    "E": "minecraft:emerald",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "kittedout:brawlers_bracer",
+    "count": 1
+  }
+}

@@ -30,3 +30,10 @@ description='''${mod_description}'''
     versionRange="[${barelycore_version},)"
     ordering="AFTER"
     side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="kitted"
+    type="required"
+    versionRange="[${kitted_version},)"
+    ordering="AFTER"
+    side="BOTH"

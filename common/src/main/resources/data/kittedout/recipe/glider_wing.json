@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "SPS",
+    "PLP",
+    "S S"
+  ],
+  "key": {
+    "S": "minecraft:stick",
+    "P": "minecraft:phantom_membrane",
+    "L": "minecraft:leather"
+  },
+  "result": {
+    "id": "kittedout:glider_wing",
+    "count": 1
+  }
+}

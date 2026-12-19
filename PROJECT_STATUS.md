@@ -1,25 +1,20 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-19
-Summary: Fourteen adventure relics across every Kitted slot, a Relic Bench for upgrades, and an open API for other mods.
-Spend: none
+Summary: First iteration of Kitted Out built on NeoForge 26.3 with 14 relics across all 7 Kitted slots, Relic Bench, Guide Book, PixelLab 16x16 icons, and open plugin API.
+Spend: PixelLab, 18 subscription generations
 
 ## Foundation
-- [x] Repository, pinned scaffold and Command Center entry (w:1)
+- [x] Design plan and decisions written (w:2)
+- [x] Repository, license, issue templates, and Command Center entry (w:1)
+- [x] Maven wiring for Barely Core 2026.12.12 and Kitted 2026.12.2 (w:1)
 
 ## First iteration
-- [ ] Feature code (w:5)
-- [ ] Unit tests and headless self test pass locally (w:2)
-- [ ] Casey has played it and approved it (w:1)
-
-## Branding and listing
-- [ ] Icon picked, banners, description and listing (w:2)
-- [ ] CurseForge project created and id recorded (w:1)
-- [ ] Wiki built (w:2)
-- [ ] Wiki live (w:1)
-
-## Testing and release
-- [ ] Shared CI installed and green (w:1)
-- [ ] Recipe viewer and in-world info integrations (w:3)
-- [ ] ModJS global and KubeJS support (w:3)
-- [ ] First beta on CurseForge (w:1)
+- [x] 14 relics across all 7 Kitted slots with toggle, tiers, charges, and energy (w:5)
+- [x] PixelLab 16x16 item icons and vanilla-derived Guide Book texture (w:3)
+- [x] Procedural Relic Bench 3D model with 0 z-fighting (w:3)
+- [x] Relic Bench block, menu, and Barely Core screen (w:3)
+- [x] Kitted Out Guide book screen (Barely Core standard) (w:2)
+- [x] Open kittedout-api registry and IRelicPlugin ServiceLoader hook (w:2)
+- [~] Build, unit tests, Core check, headless self test, and smoke test (w:3)
+- [ ] Playtest by Casey (w:2)

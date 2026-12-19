@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,active=false": {
+      "model": "kittedout:block/relic_bench"
+    },
+    "facing=east,active=false": {
+      "model": "kittedout:block/relic_bench",
+      "y": 90
+    },
+    "facing=south,active=false": {
+      "model": "kittedout:block/relic_bench",
+      "y": 180
+    },
+    "facing=west,active=false": {
+      "model": "kittedout:block/relic_bench",
+      "y": 270
+    },
+    "facing=north,active=true": {
+      "model": "kittedout:block/relic_bench_active"
+    },
+    "facing=east,active=true": {
+      "model": "kittedout:block/relic_bench_active",
+      "y": 90
+    },
+    "facing=south,active=true": {
+      "model": "kittedout:block/relic_bench_active",
+      "y": 180
+    },
+    "facing=west,active=true": {
+      "model": "kittedout:block/relic_bench_active",
+      "y": 270
+    }
+  }
+}
