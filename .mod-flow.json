@@ -5,5 +5,6 @@
   "repo": "ItMeCasey/KittedOut",
   "private": false,
   "approved": "yes",
-  "tested_commit": "7405359d4466fa3a17b30287d1bcd43f2f1491b9"
+  "tested_commit": "7405359d4466fa3a17b30287d1bcd43f2f1491b9",
+  "smoked_commit": "7405359d4466fa3a17b30287d1bcd43f2f1491b9"
 }
