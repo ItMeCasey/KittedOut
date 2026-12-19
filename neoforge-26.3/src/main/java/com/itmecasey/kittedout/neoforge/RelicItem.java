@@ -375,7 +375,8 @@ public class RelicItem extends Item implements IAccessoryItem {
         int tier = getTier(stack);
         tooltip.accept(Component.translatable("tooltip.kittedout.slot", Component.translatable("slot.kitted." + kind.slot()))
                 .withStyle(ChatFormatting.GRAY));
-        tooltip.accept(Component.translatable("tooltip.kittedout.tier", tier, enabled ? "ON" : "OFF")
+        tooltip.accept(Component.translatable("tooltip.kittedout.tier", tier,
+                Component.translatable(enabled ? "screen.kittedout.gear_settings.on" : "screen.kittedout.gear_settings.off"))
                 .withStyle(enabled ? ChatFormatting.AQUA : ChatFormatting.DARK_GRAY));
         if (kind.hasCharges()) {
             tooltip.accept(Component.translatable("tooltip.kittedout.charges", getCharges(stack), KittedOutConfig.charmMaxCharges())

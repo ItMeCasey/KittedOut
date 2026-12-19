@@ -97,5 +97,20 @@
   "book.kittedout.bench_1.title": "Relic Bench",
   "book.kittedout.bench_1": "Place a relic on the left and a reagent or fuel on the right. Press Apply to upgrade or recharge, or Toggle to flip it on/off.",
   "book.kittedout.bench_2.title": "Upgrades & Fuels",
-  "book.kittedout.bench_2": "Tier 1 to 2: 4 Amethyst Shards + 2 XP. Tier 2 to 3: 1 Netherite Ingot + 5 XP. Undying Charm: Totem/Emerald Block. Void Anchor: Ender Pearl/Eye. Boost Pack: Blaze Powder/Coal/Redstone."
+  "book.kittedout.bench_2": "Tier 1 to 2: 4 Amethyst Shards + 2 XP. Tier 2 to 3: 1 Netherite Ingot + 5 XP. Undying Charm: Totem/Emerald Block. Void Anchor: Ender Pearl/Eye. Boost Pack: Blaze Powder/Coal/Redstone.",
+  "key.category.kittedout.main": "Kitted Out",
+  "key.kittedout.gear_settings": "Kitted Gear Settings",
+  "screen.kittedout.gear_settings": "Kitted Gear Settings",
+  "screen.kittedout.gear_settings.empty": "No Kitted gear equipped.",
+  "screen.kittedout.gear_settings.on": "ON",
+  "screen.kittedout.gear_settings.off": "OFF",
+  "screen.kittedout.gear_settings.tier": "%s | T%s",
+  "screen.kittedout.gear_settings.charges": "%s | T%s | %s/%s",
+  "screen.kittedout.gear_settings.energy": "%s | T%s | %s FE",
+  "gui.kittedout.bench.status": "T%s | %s",
+  "gui.kittedout.bench.charges": "%s/%s",
+  "gui.kittedout.bench.energy": "%s FE",
+  "gui.kittedout.bench.xp": "%s XP",
+  "book.kittedout.prev": "Previous",
+  "book.kittedout.next": "Next"
 }

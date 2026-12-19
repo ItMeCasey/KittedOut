@@ -137,9 +137,9 @@ public class GuideScreen extends CoreContainerScreen<GuideMenu> {
             y += 19;
         }
         prevBtn = addRenderableWidget(GlyphButton.plain(left + BODY_X + 60, top + HEIGHT - 22, 16,
-                Glyph.CHEVRON_LEFT, () -> false, () -> stepPage(-1), Component.literal("Previous")));
+                Glyph.CHEVRON_LEFT, () -> false, () -> stepPage(-1), Component.translatable("book.kittedout.prev")));
         nextBtn = addRenderableWidget(GlyphButton.plain(left + WIDTH - 84, top + HEIGHT - 22, 16,
-                Glyph.CHEVRON_RIGHT, () -> false, () -> stepPage(1), Component.literal("Next")));
+                Glyph.CHEVRON_RIGHT, () -> false, () -> stepPage(1), Component.translatable("book.kittedout.next")));
         syncRecipe();
     }
 

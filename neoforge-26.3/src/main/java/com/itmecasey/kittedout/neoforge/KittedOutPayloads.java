@@ -55,6 +55,24 @@ public final class KittedOutPayloads {
         }
     }
 
+    // core-bypass: payload record registered via BarelyCorePayloads
+    public record GearToggle(Identifier slotId, int slotIndex) implements CustomPacketPayload {
+        public static final Type<GearToggle> TYPE = new Type<>(Identifier.fromNamespaceAndPath(ModInfo.ID, "gear_toggle"));
+        public static final StreamCodec<FriendlyByteBuf, GearToggle> CODEC = StreamCodec.of(
+                (buf, msg) -> {
+                    buf.writeIdentifier(msg.slotId);
+                    buf.writeVarInt(msg.slotIndex);
+                },
+                buf -> new GearToggle(buf.readIdentifier(), buf.readVarInt())
+        );
+
+        @Override
+        // core-bypass: CustomPacketPayload required by BarelyCorePayloads
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
     private KittedOutPayloads() {
     }
 
@@ -62,6 +80,21 @@ public final class KittedOutPayloads {
         BarelyCorePayloads.protocolVersion(ModInfo.ID, "1");
         BarelyCorePayloads.playToServer(BenchAction.TYPE, BenchAction.CODEC, KittedOutPayloads::handleBenchAction);
         BarelyCorePayloads.playToServer(BoostThrust.TYPE, BoostThrust.CODEC, KittedOutPayloads::handleBoost);
+        BarelyCorePayloads.playToServer(GearToggle.TYPE, GearToggle.CODEC, KittedOutPayloads::handleGearToggle);
+    }
+
+    private static void handleGearToggle(GearToggle msg, ServerPlayer player) {
+        var equipped = AccessoryHelper.getEquipped(player, msg.slotId());
+        if (msg.slotIndex() < 0 || msg.slotIndex() >= equipped.size()) {
+            return;
+        }
+        ItemStack stack = equipped.get(msg.slotIndex());
+        if (!(stack.getItem() instanceof RelicItem)) {
+            return;
+        }
+        RelicItem.setEnabled(stack, !RelicItem.isEnabled(stack));
+        player.level().playSound(null, player.blockPosition(), SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.PLAYERS, 0.4F, 1.0F);
+        player.inventoryMenu.broadcastChanges();
     }
 
     private static void handleBenchAction(BenchAction msg, ServerPlayer player) {
