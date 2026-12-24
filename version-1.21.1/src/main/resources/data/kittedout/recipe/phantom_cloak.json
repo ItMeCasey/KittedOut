@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "PSP",
+    "MPM",
+    "P P"
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:phantom_membrane"
+    },
+    "S": {
+      "item": "minecraft:cyan_dye"
+    },
+    "M": {
+      "item": "minecraft:black_wool"
+    }
+  },
+  "result": {
+    "id": "kittedout:phantom_cloak",
+    "count": 1
+  }
+}

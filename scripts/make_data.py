@@ -15,8 +15,23 @@ def write_json(path: Path, data):
     path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
 
 
+def objects(value):
+    """Minecraft 1.21.1 reads an ingredient only as an object."""
+    if isinstance(value, dict):
+        return {k: objects(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [objects(v) for v in value]
+    return {"tag": value[1:]} if value.startswith("#") else {"item": value}
+
+
+def write_recipe(recipe_id, data):
+    write_json(RES / "data" / "kittedout" / "recipe" / f"{recipe_id}.json", data)
+    old = {k: objects(v) if k in ("key", "ingredients") else v for k, v in data.items()}
+    write_json(ROOT / "version-1.21.1" / "src" / "main" / "resources" / "data" / "kittedout" / "recipe" / f"{recipe_id}.json", old)
+
+
 def shaped(recipe_id, pattern, key, result_id, count=1, category="equipment"):
-    write_json(RES / "data" / "kittedout" / "recipe" / f"{recipe_id}.json", {
+    write_recipe(recipe_id, {
         "type": "minecraft:crafting_shaped",
         "category": category,
         "pattern": pattern,
@@ -26,7 +41,7 @@ def shaped(recipe_id, pattern, key, result_id, count=1, category="equipment"):
 
 
 def shapeless(recipe_id, ingredients, result_id, count=1, category="misc"):
-    write_json(RES / "data" / "kittedout" / "recipe" / f"{recipe_id}.json", {
+    write_recipe(recipe_id, {
         "type": "minecraft:crafting_shapeless",
         "category": category,
         "ingredients": ingredients,

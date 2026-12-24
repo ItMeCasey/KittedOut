@@ -77,3 +77,7 @@ var generateModMetadata = tasks.register('generateModMetadata', ProcessResources
     into 'build/generated/sources/modMetadata'
 }
 sourceSets.main.resources.srcDir generateModMetadata
+
+processResources {
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE  // version-1.21.1 replaces the recipes of common
+}
