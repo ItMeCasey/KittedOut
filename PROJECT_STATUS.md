@@ -20,7 +20,7 @@ Spend: PixelLab, 18 subscription generations
 - [ ] Playtest by Casey (w:2)
 
 ## 2026.12.2 checks (9 builds)
-- [x] Startup log and deprecated calls cleaned up (w:2)
+- [x] Recipes load on 1.21.1; ring flight uses NeoForge's flight attribute; startup log and deprecated calls cleaned up (w:2)
 - [x] Code review by an independent reviewer, findings fixed (w:1)
 - [x] Jar check and server start with the log read, on 9 builds (w:1)
 - [ ] Client start and joining a server with the log read, on 9 builds (w:2)
