@@ -180,6 +180,13 @@ def main():
     lang = {
         "itemGroup.kittedout": "Kitted Out",
         "block.kittedout.relic_bench": "Relic Bench",
+        "tag.item.kitted.slots.back": "Back Slot",
+        "tag.item.kitted.slots.belt": "Belt Slot",
+        "tag.item.kitted.slots.cape": "Cape Slot",
+        "tag.item.kitted.slots.charm": "Charm Slot",
+        "tag.item.kitted.slots.neck": "Neck Slot",
+        "tag.item.kitted.slots.ring": "Ring Slot",
+        "tag.item.kitted.slots.wrist": "Wrist Slot",
         "item.kittedout.guide_book": "Kitted Out Guide",
         "item.kittedout.magnet_ring": "Magnet Ring",
         "item.kittedout.skybound_ring": "Skybound Ring",
