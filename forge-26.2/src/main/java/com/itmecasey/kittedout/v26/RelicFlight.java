@@ -11,7 +11,14 @@ public final class RelicFlight {
         return player.getAbilities().mayfly;
     }
 
-    public static void allow(ServerPlayer player, boolean fly) {
-        player.getAbilities().mayfly = fly;
+    public static void grant(ServerPlayer player) {
+        player.getAbilities().mayfly = true;
+    }
+
+    /** Takes back what {@link #grant} gave; creative and spectator players keep their own flight. */
+    public static void revoke(ServerPlayer player) {
+        if (!player.isCreative() && !player.isSpectator()) {
+            player.getAbilities().mayfly = false;
+        }
     }
 }

@@ -19,14 +19,17 @@ public final class RelicFlight {
         return player.mayFly();
     }
 
-    public static void allow(ServerPlayer player, boolean fly) {
+    public static void grant(ServerPlayer player) {
         AttributeInstance flight = player.getAttribute(NeoForgeMod.CREATIVE_FLIGHT);
-        if (flight == null) {
-            return;
-        }
-        if (fly) {
+        if (flight != null) {
             flight.addOrUpdateTransientModifier(new AttributeModifier(ID, 1.0, AttributeModifier.Operation.ADD_VALUE));
-        } else {
+        }
+    }
+
+    /** Takes back what {@link #grant} gave, in creative and spectator too: the modifier would outlast the game mode. */
+    public static void revoke(ServerPlayer player) {
+        AttributeInstance flight = player.getAttribute(NeoForgeMod.CREATIVE_FLIGHT);
+        if (flight != null) {
             flight.removeModifier(ID);
         }
     }

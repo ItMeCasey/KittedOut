@@ -336,16 +336,18 @@ public class RelicItem extends Item implements IAccessoryItem {
             return;
         }
         if (!RelicFlight.canFly(player)) {
-            RelicFlight.allow(player, true);
+            RelicFlight.grant(player);
             RelicLogic.grantRingFlight(player.getUUID());
             player.onUpdateAbilities();
         }
     }
 
     private static void revokeFlight(ServerPlayer player) {
-        if (RelicLogic.revokeRingFlight(player.getUUID()) && !player.isCreative() && !player.isSpectator()) {
-            RelicFlight.allow(player, false);
-            player.getAbilities().flying = false;
+        if (RelicLogic.revokeRingFlight(player.getUUID())) {
+            RelicFlight.revoke(player);
+            if (!RelicFlight.canFly(player)) {
+                player.getAbilities().flying = false;
+            }
             player.onUpdateAbilities();
         }
     }
