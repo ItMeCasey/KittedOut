@@ -1,6 +1,6 @@
 # Project Status
 <!-- status-format: 1 -->
-Updated: 2026-12-19
+Updated: 2026-12-24
 Summary: First iteration of Kitted Out built on NeoForge 26.3 with 14 relics across all 7 Kitted slots, Relic Bench, Guide Book, PixelLab 16x16 icons, and open plugin API.
 Spend: PixelLab, 18 subscription generations
 
@@ -18,3 +18,10 @@ Spend: PixelLab, 18 subscription generations
 - [x] Open kittedout-api registry and IRelicPlugin ServiceLoader hook (w:2)
 - [x] Build, unit tests, Core check, headless self test, and smoke test (w:3)
 - [ ] Playtest by Casey (w:2)
+
+## 2026.12.2 checks (9 builds)
+- [x] Startup log and deprecated calls cleaned up (w:2)
+- [x] Code review by an independent reviewer, findings fixed (w:1)
+- [x] Jar check and server start with the log read, on 9 builds (w:1)
+- [ ] Client start and joining a server with the log read, on 9 builds (w:2)
+- [ ] Released as 2026.12.2 (w:1)
