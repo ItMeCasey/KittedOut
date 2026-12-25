@@ -1,6 +1,6 @@
 # Project Status
 <!-- status-format: 1 -->
-Updated: 2026-12-24
+Updated: 2026-12-25
 Summary: First iteration of Kitted Out built on NeoForge 26.3 with 14 relics across all 7 Kitted slots, Relic Bench, Guide Book, PixelLab 16x16 icons, and open plugin API.
 Spend: PixelLab, 18 subscription generations
 
@@ -23,5 +23,5 @@ Spend: PixelLab, 18 subscription generations
 - [x] Recipes load on 1.21.1; ring flight uses NeoForge's flight attribute; startup log and deprecated calls cleaned up (w:2)
 - [x] Code review by an independent reviewer, findings fixed (w:1)
 - [x] Jar check and server start with the log read, on 9 builds (w:1)
-- [ ] Client start and joining a server with the log read, on 9 builds (w:2)
-- [ ] Released as 2026.12.2 (w:1)
+- [x] Client start and joining a server with the log read, on 9 builds (w:2)
+- [x] Released as 2026.12.2 (w:1)
