@@ -65,3 +65,12 @@ processResources {
     inputs.properties values
     filesMatching('fabric.mod.json') { expand values }
 }
+
+// Public API jar containing only com.itmecasey.kittedout.api.
+tasks.register('apiJar', Jar) {
+    archiveClassifier = 'api'
+    from(sourceSets.main.output) {
+        include 'com/itmecasey/kittedout/api/**'
+    }
+}
+tasks.named('assemble') { dependsOn('apiJar') }
